@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Ação: Sprint de Vendas - Asgard Veículos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Warm Neutrals with Asgard Brand Accents (Stone-50 background, Slate-800 text, Blue-900 & Gray-400 accents) -->
+    <!-- Application Structure Plan: The SPA uses a dashboard-style tabbed interface to organize the report's four main parts (Celebration, Daily Routine, Weekly Content, Action Plan) into digestible chunks. This prevents information overload and allows the user (Thamara/Team) to focus on one operational aspect at a time. The layout uses a clean, warm-neutral palette to reduce anxiety, with interactive cards to reveal process details and a clear, linear timeline for daily tasks. -->
+    <!-- Visualization & Content Choices: 1. Goal: Inform on processes -> Viz: Interactive flip/expand cards -> Justification: Hides text heavy details until requested. 2. Goal: Compare/Visualize Funnel -> Viz: Chart.js Doughnut -> Justification: Shows the proportional importance of the new contact methods vs old methods without SVG. 3. Goal: Organize Routine -> Viz: CSS Grid Timeline -> Justification: Clear day-mapping. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fafaf9; color: #1c1917; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (max-width: 768px) { .chart-container { height: 280px; } }
+        .interactive-card { transition: transform 0.2s, box-shadow 0.2s; }
+        .interactive-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .icon-lg { font-size: 2.5rem; }
+        .icon-md { font-size: 1.5rem; }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <header class="bg-slate-900 text-stone-50 py-8 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tight">Asgard Veículos</h1>
+                    <p class="text-slate-300 mt-2 text-lg">Sprint de Vendas - 2ª Quinzena de Abril</p>
+                </div>
+                <div class="bg-slate-800 px-6 py-3 rounded-lg border border-slate-700 text-center">
+                    <span class="block text-sm text-slate-400 uppercase tracking-wider">Objetivo Central</span>
+                    <span class="block font-semibold text-blue-400">Estabilizar & Acelerar Vendas</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex overflow-x-auto hide-scrollbar space-x-1 py-2" id="nav-tabs">
+                <button data-target="sec-celebracao" class="tab-btn active px-4 py-3 rounded-md text-sm font-semibold bg-stone-100 text-blue-900 border-b-2 border-blue-900 whitespace-nowrap">🏆 1. Celebração & Base</button>
+                <button data-target="sec-rotina" class="tab-btn px-4 py-3 rounded-md text-sm font-medium text-stone-500 hover:text-stone-800 hover:bg-stone-50 whitespace-nowrap">📹 2. Protocolo de Vídeos</button>
+                <button data-target="sec-cronograma" class="tab-btn px-4 py-3 rounded-md text-sm font-medium text-stone-500 hover:text-stone-800 hover:bg-stone-50 whitespace-nowrap">📅 3. Cronograma Semanal</button>
+                <button data-target="sec-comercial" class="tab-btn px-4 py-3 rounded-md text-sm font-medium text-stone-500 hover:text-stone-800 hover:bg-stone-50 whitespace-nowrap">🛠️ 4. Ação Comercial</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+
+        <section id="sec-celebracao" class="tab-content active">
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 sm:p-8 mb-8">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">A Jornada Até Aqui</h2>
+                <p class="text-stone-600 leading-relaxed mb-6">
+                    Esta seção tem como objetivo ancorar a equipe na confiança. Antes de focar nas metas futuras, é fundamental visualizar a estrutura robusta que a Asgard já construiu. Aqui você encontra as métricas de superação e os processos do Funil Inteligente que fundamentam a estratégia de vendas atual.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 interactive-card">
+                        <div class="text-3xl mb-3">🛡️</div>
+                        <h3 class="font-bold text-slate-800 text-lg">Rebranding</h3>
+                        <p class="text-sm text-stone-600 mt-2">Crise superada. Nova identidade (Azul, Prata, Branco e Preto) gerando confiança e maturidade na audiência.</p>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-100 interactive-card">
+                        <div class="text-3xl mb-3">📈</div>
+                        <h3 class="font-bold text-blue-900 text-lg">Resiliência Comercial</h3>
+                        <p class="text-sm text-blue-800 mt-2">Mesmo com a reestruturação e redução da equipe, alcançamos a marca de <strong class="text-xl">4 carros</strong> vendidos em Março.</p>
+                    </div>
+                    <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 interactive-card">
+                        <div class="text-3xl mb-3">⚙️</div>
+                        <h3 class="font-bold text-slate-800 text-lg">Processos Reais</h3>
+                        <p class="text-sm text-stone-600 mt-2">Fim do amadorismo. A equipe agora domina o contato estruturado e a qualificação inteligente.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white border border-stone-100 rounded-xl p-6 shadow-sm">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-4">O Novo Funil Inteligente (G30)</h3>
+                        <p class="text-stone-600 mb-6 text-sm">Clique nos pilares abaixo para expandir os detalhes da metodologia que estamos aplicando.</p>
+                        
+                        <div class="space-y-3">
+                            <button class="w-full text-left bg-stone-50 p-4 rounded-md border border-stone-200 hover:bg-stone-100 transition-colors focus:outline-none" onclick="toggleDetails('det-planos')">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-slate-800">Planos A, B e C</span>
+                                    <span class="text-stone-400">▼</span>
+                                </div>
+                                <div id="det-planos" class="hidden mt-3 text-sm text-stone-600 border-t border-stone-200 pt-3">
+                                    <strong>A:</strong> Visita Presencial (Foco principal).<br>
+                                    <strong>B:</strong> Vídeochamada (Para objeções de distância ou tempo).<br>
+                                    <strong>C:</strong> Repasse ao Vendedor (Último recurso).
+                                </div>
+                            </button>
+                            
+                            <button class="w-full text-left bg-stone-50 p-4 rounded-md border border-stone-200 hover:bg-stone-100 transition-colors focus:outline-none" onclick="toggleDetails('det-ligacoes')">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-slate-800">Protocolo de 3 Ligações</span>
+                                    <span class="text-stone-400">▼</span>
+                                </div>
+                                <div id="det-ligacoes" class="hidden mt-3 text-sm text-stone-600 border-t border-stone-200 pt-3">
+                                    A regra é clara: tentar contato telefônico 3 vezes antes de recorrer ao texto no WhatsApp. Voz gera autoridade e urgência.
+                                </div>
+                            </button>
+
+                            <button class="w-full text-left bg-stone-50 p-4 rounded-md border border-stone-200 hover:bg-stone-100 transition-colors focus:outline-none" onclick="toggleDetails('det-bolinha')">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-slate-800">Vídeo de Bolinha</span>
+                                    <span class="text-stone-400">▼</span>
+                                </div>
+                                <div id="det-bolinha" class="hidden mt-3 text-sm text-stone-600 border-t border-stone-200 pt-3">
+                                    Ferramenta essencial para quebrar o gelo com leads frios ou não responsivos. Humaniza o atendimento instantaneamente.
+                                </div>
+                            </button>
+
+                            <button class="w-full text-left bg-stone-50 p-4 rounded-md border border-stone-200 hover:bg-stone-100 transition-colors focus:outline-none" onclick="toggleDetails('det-mapa')">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-slate-800">Método MAPA</span>
+                                    <span class="text-stone-400">▼</span>
+                                </div>
+                                <div id="det-mapa" class="hidden mt-3 text-sm text-stone-600 border-t border-stone-200 pt-3">
+                                    Qualificação rápida: <strong>M</strong>ontante (Orçamento), <strong>A</strong>utoridade (Decisor), <strong>P</strong>roblema (Dor do cliente), <strong>A</strong>gendamento (Ação).
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center justify-center p-4">
+                        <h4 class="text-center text-sm font-semibold text-stone-500 mb-4 uppercase tracking-wider">Distribuição Ideal do Foco de Atendimento</h4>
+                        <div class="chart-container">
+                            <canvas id="funnelChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-rotina" class="tab-content">
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 sm:p-8 mb-8">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">O "Show de Realidade" (Protocolo de Vídeos)</h2>
+                <p class="text-stone-600 leading-relaxed mb-8">
+                    O objetivo desta seção é guiar a produção de conteúdo diária da equipe. A audiência compra de quem confia. Ao mostrar transparência e movimento ao longo do dia, a Asgard se posiciona como uma loja viva e dedicada. Siga o fluxo abaixo todos os dias para manter o mínimo de 4 a 6 stories de alta qualidade.
+                </p>
+
+                <div class="relative border-l-4 border-blue-200 ml-4 md:ml-8 space-y-10 pb-4">
+                    
+                    <div class="relative pl-8 md:pl-12">
+                        <div class="absolute w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center -left-5 md:-left-5 top-0 border-4 border-white shadow-sm">
+                            <span class="text-xl">🌅</span>
+                        </div>
+                        <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 interactive-card">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-slate-800">Manhã: Bastidores & Preparação</h3>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">Gatilho: Transparência</span>
+                            </div>
+                            <ul class="text-sm text-stone-600 space-y-2 mt-4">
+                                <li class="flex items-start"><span class="text-green-500 mr-2">✓</span> <strong>Ação:</strong> Mostrar a loja abrindo, os carros limpos e o pátio sendo organizado.</li>
+                                <li class="flex items-start"><span class="text-green-500 mr-2">✓</span> <strong>Mensagem:</strong> Um "Bom dia" da Thamara ou de um vendedor, mostrando a energia da equipe.</li>
+                            </ul>
+                            <div class="mt-4 p-3 bg-white border border-stone-200 rounded text-sm italic text-stone-500">
+                                "Bom dia! Começando mais um dia aqui na Asgard. Já estamos preparando o estoque porque hoje a agenda de visitas está cheia."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8 md:pl-12">
+                        <div class="absolute w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center -left-5 md:-left-5 top-0 border-4 border-white shadow-sm">
+                            <span class="text-xl">☀️</span>
+                        </div>
+                        <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 interactive-card">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-slate-800">Meio-dia: A Máquina de Vendas</h3>
+                                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded">Gatilho: Prova Social</span>
+                            </div>
+                            <ul class="text-sm text-stone-600 space-y-2 mt-4">
+                                <li class="flex items-start"><span class="text-green-500 mr-2">✓</span> <strong>Ação:</strong> Filmar a equipe (mesmo que reduzida) no telefone ou computador.</li>
+                                <li class="flex items-start"><span class="text-green-500 mr-2">✓</span> <strong>Mensagem:</strong> Gravar de longe um SDR/Vendedor fazendo o "Vídeo de Bolinha" ou em vídeochamada (Plano B).</li>
+                            </ul>
+                            <div class="mt-4 p-3 bg-white border border-stone-200 rounded text-sm italic text-stone-500">
+                                Narrativa: "Aqui a gente não manda só textinho não. Nossa equipe faz vídeochamada para mostrar todos os detalhes do carro antes mesmo de você pisar na loja. Transparência total."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8 md:pl-12">
+                        <div class="absolute w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center -left-5 md:-left-5 top-0 border-4 border-white shadow-sm">
+                            <span class="text-xl">🌇</span>
+                        </div>
+                        <div class="bg-stone-50 p-6 rounded-lg border border-stone-200 interactive-card">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-slate-800">Tarde/Noite: Fechamento</h3>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded">Gatilho: Desejo/Urgência</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                <div class="bg-white p-4 rounded border border-green-200">
+                                    <h4 class="font-bold text-green-700 text-sm mb-1">Opção A (Se teve venda)</h4>
+                                    <p class="text-xs text-stone-600">Entrega do carro. Focar na emoção do cliente (breve depoimento ou o momento de sair com o carro, não apenas foto com a chave).</p>
+                                </div>
+                                <div class="bg-white p-4 rounded border border-orange-200">
+                                    <h4 class="font-bold text-orange-700 text-sm mb-1">Opção B (Se não teve entrega)</h4>
+                                    <p class="text-xs text-stone-600">O "Carro Foco" do dia. Mostrar atributos de UM carro específico. Ex: "Esse Argo é o único com essa quilometragem, duvido passar dessa semana".</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-cronograma" class="tab-content">
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 sm:p-8 mb-8">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Cronograma Semanal de Conteúdo</h2>
+                <p class="text-stone-600 leading-relaxed mb-8">
+                    Esta seção organiza as diretrizes de publicação do Feed e Stories por dia da semana. Seguir este cronograma evita o bloqueio criativo e garante que os diferentes gatilhos mentais (autoridade, urgência, prova social) sejam acionados de forma equilibrada, mantendo o engajamento alto.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    
+                    <div class="bg-stone-50 border border-stone-200 rounded-lg overflow-hidden flex flex-col">
+                        <div class="bg-slate-200 px-4 py-2 font-bold text-slate-800 flex justify-between">
+                            <span>Segunda-feira</span>
+                            <span>📦</span>
+                        </div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-sm text-blue-900 mb-2">Tema: Organização</h4>
+                            <p class="text-sm text-stone-600">Panorama do estoque geral.</p>
+                            <p class="text-xs italic text-stone-500 mt-2">"O que temos disponível essa semana para você sair de carro novo."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 border border-stone-200 rounded-lg overflow-hidden flex flex-col">
+                        <div class="bg-slate-200 px-4 py-2 font-bold text-slate-800 flex justify-between">
+                            <span>Terça-feira</span>
+                            <span>🧠</span>
+                        </div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-sm text-blue-900 mb-2">Tema: Autoridade</h4>
+                            <p class="text-sm text-stone-600">Dica rápida de especialista.</p>
+                            <p class="text-xs italic text-stone-500 mt-2">Ex: "O que olhar antes de aprovar um financiamento" ou "Como avaliamos os carros aqui na Asgard".</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 border border-stone-200 rounded-lg overflow-hidden flex flex-col">
+                        <div class="bg-slate-200 px-4 py-2 font-bold text-slate-800 flex justify-between">
+                            <span>Quarta-feira</span>
+                            <span>🔥</span>
+                        </div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-sm text-blue-900 mb-2">Tema: Aquecimento</h4>
+                            <p class="text-sm text-stone-600">Mostrar a equipe em ação ligando para clientes.</p>
+                            <p class="text-xs italic text-stone-500 mt-2">"Estamos resgatando fichas, se o seu telefone tocar, atenda, temos condições especiais".</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 border border-stone-200 rounded-lg overflow-hidden flex flex-col lg:col-span-1">
+                        <div class="bg-blue-100 px-4 py-2 font-bold text-blue-900 flex justify-between">
+                            <span>Quinta-feira</span>
+                            <span>🚨</span>
+                        </div>
+                        <div class="p-4 flex-1">
+                            <h4 class="font-bold text-sm text-blue-900 mb-2">Tema: Oferta Agressiva</h4>
+                            <p class="text-sm text-stone-600">Focar em escassez. Escolher 2 carros específicos para condição de fim de semana.</p>
+                            <ul class="text-xs text-stone-500 mt-2 list-disc pl-4 space-y-1">
+                                <li>Tanque cheio</li>
+                                <li>IPVA grátis</li>
+                                <li>Taxa diferenciada</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 border border-stone-200 rounded-lg overflow-hidden flex flex-col md:col-span-2 lg:col-span-2">
+                        <div class="bg-indigo-100 px-4 py-2 font-bold text-indigo-900 flex justify-between">
+                            <span>Sexta & Sábado</span>
+                            <span>🚀</span>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-center">
+                            <h4 class="font-bold text-sm text-indigo-900 mb-2">Tema: Movimento & Fechamento</h4>
+                            <p class="text-sm text-stone-600">Foco total em mostrar clientes na loja. A prova social máxima.</p>
+                            <p class="text-xs text-stone-500 mt-2 bg-white p-2 border border-stone-200 rounded">
+                                <strong>Dica:</strong> Se a loja estiver vazia em algum momento, não foque no espaço vazio. Faça vídeos em estilo "selfie" apresentando os carros bem de perto, mantendo a energia de voz alta.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-comercial" class="tab-content">
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6 sm:p-8 mb-8">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Ação Comercial de Resgate</h2>
+                <p class="text-stone-600 leading-relaxed mb-8">
+                    Esta seção fornece as táticas diretas de conversão para não dependermos exclusivamente de novos leads de tráfego pago. Aqui, focamos na base existente, reativando leads frios do mês anterior e padronizando a resposta para o gargalo de agendamento através de scripts testados.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <div class="bg-stone-50 rounded-lg p-6 border border-stone-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-2xl">🎣</span>
+                            <h3 class="text-xl font-bold text-slate-800">1. Ação Resgate de Março</h3>
+                        </div>
+                        <p class="text-sm text-stone-600 mb-4">Pegue todos os leads de março que não compraram e esfriaram. Utilize a abordagem abaixo por Ligação ou Vídeo de Bolinha.</p>
+                        
+                        <div class="relative bg-white border border-stone-300 rounded-md p-4 text-sm text-slate-700 italic">
+                            "Oi [Nome], aqui é da Asgard. Você falou com a gente mês passado sobre um carro. Estamos fechando o mês de abril com uma meta agressiva e a diretoria liberou uma condição de aprovação/desconto que eu lembrei de você na hora. Você já comprou seu carro ou posso te apresentar essa condição?"
+                            
+                            <button onclick="copyToClipboard(this)" class="absolute top-2 right-2 text-xs bg-stone-100 hover:bg-stone-200 text-stone-600 px-2 py-1 rounded border border-stone-300 transition-colors">Copiar</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 rounded-lg p-6 border border-stone-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-2xl">📱</span>
+                            <h3 class="text-xl font-bold text-slate-800">2. Foco no Plano B (Vídeochamada)</h3>
+                        </div>
+                        <p class="text-sm text-stone-600 mb-4">O maior gargalo é o cliente agendar e não ir. <strong>NÃO passe preço pelo WhatsApp.</strong> Force a vídeochamada se ele insistir em valores/simulação.</p>
+                        
+                        <div class="relative bg-white border border-stone-300 rounded-md p-4 text-sm text-slate-700 italic">
+                            "Consigo te passar todas as condições e a simulação de parcelas, mas por segurança de dados e para te mostrar o carro ao vivo, fazemos isso por uma vídeochamada rápida de 3 minutos. Pode ser agora ou às 14h?"
+                            
+                            <button onclick="copyToClipboard(this)" class="absolute top-2 right-2 text-xs bg-stone-100 hover:bg-stone-200 text-stone-600 px-2 py-1 rounded border border-stone-300 transition-colors">Copiar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-slate-900 text-white rounded-xl p-8 text-center relative overflow-hidden shadow-lg">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl">🚀</div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-4 uppercase tracking-wider text-sm">Mensagem da Liderança</h3>
+                    <p class="text-lg md:text-xl font-light italic leading-relaxed z-10 relative">
+                        "A Asgard passou por uma limpeza. Quem está aqui hoje é quem vai construir o próximo nível da empresa. A meta de abril não é apenas sobre números, é sobre provar para nós mesmos a força dessa nova fase. Celular na mão, sorriso no rosto e telefone no ouvido. Vamos pra cima!"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('active', 'text-blue-900', 'border-b-2', 'border-blue-900', 'bg-stone-100');
+                        t.classList.add('text-stone-500');
+                    });
+                    
+                    tab.classList.add('active', 'text-blue-900', 'border-b-2', 'border-blue-900', 'bg-stone-100');
+                    tab.classList.remove('text-stone-500');
+
+                    const targetId = tab.getAttribute('data-target');
+                    contents.forEach(content => {
+                        if (content.id === targetId) {
+                            content.classList.add('active');
+                        } else {
+                            content.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            const ctx = document.getElementById('funnelChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Plano A (Visita Presencial)', 'Plano B (Vídeochamada)', 'Plano C (Repasse)', 'Vídeo de Bolinha/Frio'],
+                    datasets: [{
+                        data: [50, 30, 5, 15],
+                        backgroundColor: [
+                            '#1e3a8a', 
+                            '#3b82f6', 
+                            '#9ca3af', 
+                            '#e5e7eb'  
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Inter', size: 12 },
+                                color: '#444'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '% do Esforço Ideal';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        function toggleDetails(id) {
+            const el = document.getElementById(id);
+            const isHidden = el.classList.contains('hidden');
+            
+            document.querySelectorAll('[id^="det-"]').forEach(det => {
+                det.classList.add('hidden');
+                det.previousElementSibling.querySelector('.text-stone-400').textContent = '▼';
+            });
+
+            if (isHidden) {
+                el.classList.remove('hidden');
+                el.previousElementSibling.querySelector('.text-stone-400').textContent = '▲';
+            }
+        }
+
+        function copyToClipboard(button) {
+            const container = button.parentElement;
+            let textToCopy = container.textContent.replace('Copiar', '').trim();
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copiado!';
+                button.classList.add('bg-green-100', 'text-green-700', 'border-green-300');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('bg-green-100', 'text-green-700', 'border-green-300');
+                }, 2000);
+            }).catch(err => {
+                console.error('Falha ao copiar', err);
+            });
+        }
+    </script>
+</body>
+</html>
